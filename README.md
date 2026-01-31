@@ -48,18 +48,30 @@ pip install -r requirements.txt
 
 ### Step 2: Install IndexTTS-2
 
-Follow the official installation guide from the [IndexTTS-2 repository](https://github.com/index-tts/index-tts):
+> [!IMPORTANT]
+> **Python Version Requirement**: IndexTTS-2 requires Python 3.8-3.11. It does NOT support Python 3.12+.
+> 
+> If you're using Python 3.12+, create a virtual environment with Python 3.11:
+> ```bash
+> # Using pyenv
+> pyenv install 3.11.9
+> pyenv local 3.11.9
+> 
+> # Or using conda
+> conda create -n indextts python=3.11
+> conda activate indextts
+> ```
+
+Follow the official installation guide from the [IndexTTS-2 repository](https://github.com/kana112233/index-tts):
 
 ```bash
-# Install uv package manager
-pip install -U uv
-
 # Clone IndexTTS-2 repository
-git clone https://github.com/index-tts/index-tts.git
+git clone https://github.com/kana112233/index-tts.git
 cd index-tts
 
-# Install dependencies
-uv sync --all-extras
+# Install dependencies (skip LFS files if needed)
+GIT_LFS_SKIP_SMUDGE=1 git checkout -f
+pip install -e .
 ```
 
 ### Step 3: Download Model Weights
