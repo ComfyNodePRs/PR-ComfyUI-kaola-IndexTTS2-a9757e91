@@ -17,7 +17,14 @@ ComfyUI custom nodes for **IndexTTS-2**, a state-of-the-art zero-shot text-to-sp
 
 ## Installation
 
-### 1. Install the Custom Node
+### Method 1: ComfyUI Manager (Recommended)
+
+1. Install [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager)
+2. Search for "IndexTTS-2" in the Custom Nodes Manager
+3. Click Install
+4. Restart ComfyUI
+
+### Method 2: Manual Installation
 
 Clone this repository into your ComfyUI custom nodes directory:
 
@@ -31,7 +38,7 @@ cd ComfyUI-kaola-IndexTTS2
 
 The included [example_workflow.json](examples/example_workflow.json) demonstrates:
 
-### 2. Install Dependencies
+### Step 1: Install Dependencies
 
 Install the required Python packages:
 
@@ -39,7 +46,7 @@ Install the required Python packages:
 pip install -r requirements.txt
 ```
 
-### 3. Install IndexTTS-2
+### Step 2: Install IndexTTS-2
 
 Follow the official installation guide from the [IndexTTS-2 repository](https://github.com/index-tts/index-tts):
 
@@ -55,7 +62,7 @@ cd index-tts
 uv sync --all-extras
 ```
 
-### 4. Download Model Weights
+### Step 3: Download Model Weights
 
 Download the IndexTTS-2 model to your ComfyUI models directory:
 
