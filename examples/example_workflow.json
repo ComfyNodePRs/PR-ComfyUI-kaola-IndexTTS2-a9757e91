@@ -1,0 +1,314 @@
+{
+    "last_node_id": 7,
+    "last_link_id": 6,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "IndexTTS2ModelLoader",
+            "pos": [
+                100,
+                100
+            ],
+            "size": [
+                320,
+                150
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "outputs": [
+                {
+                    "name": "model",
+                    "type": "INDEXTTS2_MODEL",
+                    "links": [
+                        1,
+                        2,
+                        3,
+                        4
+                    ],
+                    "shape": 3
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "IndexTTS2ModelLoader"
+            },
+            "widgets_values": [
+                "IndexTTS-2",
+                false,
+                false,
+                false
+            ]
+        },
+        {
+            "id": 2,
+            "type": "IndexTTS2VoiceClone",
+            "pos": [
+                500,
+                100
+            ],
+            "size": [
+                400,
+                180
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+                {
+                    "name": "model",
+                    "type": "INDEXTTS2_MODEL",
+                    "link": 1
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "audio",
+                    "type": "AUDIO",
+                    "links": [
+                        5
+                    ],
+                    "shape": 3
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "IndexTTS2VoiceClone"
+            },
+            "widgets_values": [
+                "Hello, this is a demonstration of IndexTTS-2 voice cloning technology.",
+                "examples/voice_01.wav",
+                false
+            ]
+        },
+        {
+            "id": 3,
+            "type": "IndexTTS2EmotionAudio",
+            "pos": [
+                500,
+                320
+            ],
+            "size": [
+                400,
+                220
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+                {
+                    "name": "model",
+                    "type": "INDEXTTS2_MODEL",
+                    "link": 2
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "audio",
+                    "type": "AUDIO",
+                    "links": null,
+                    "shape": 3
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "IndexTTS2EmotionAudio"
+            },
+            "widgets_values": [
+                "This speech has a specific emotional tone from the reference audio.",
+                "examples/voice_07.wav",
+                "examples/emo_sad.wav",
+                1.0,
+                false
+            ]
+        },
+        {
+            "id": 4,
+            "type": "IndexTTS2EmotionVector",
+            "pos": [
+                500,
+                580
+            ],
+            "size": [
+                400,
+                340
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+                {
+                    "name": "model",
+                    "type": "INDEXTTS2_MODEL",
+                    "link": 3
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "audio",
+                    "type": "AUDIO",
+                    "links": null,
+                    "shape": 3
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "IndexTTS2EmotionVector"
+            },
+            "widgets_values": [
+                "Wow! This is amazing! I can't believe it!",
+                "examples/voice_10.wav",
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.45,
+                0.0,
+                false
+            ]
+        },
+        {
+            "id": 5,
+            "type": "IndexTTS2EmotionText",
+            "pos": [
+                500,
+                960
+            ],
+            "size": [
+                400,
+                240
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+                {
+                    "name": "model",
+                    "type": "INDEXTTS2_MODEL",
+                    "link": 4
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "audio",
+                    "type": "AUDIO",
+                    "links": null,
+                    "shape": 3
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "IndexTTS2EmotionText"
+            },
+            "widgets_values": [
+                "Quick, hide! He's coming to get us!",
+                "examples/voice_12.wav",
+                true,
+                0.6,
+                false,
+                ""
+            ]
+        },
+        {
+            "id": 6,
+            "type": "IndexTTS2SaveAudio",
+            "pos": [
+                960,
+                100
+            ],
+            "size": [
+                300,
+                100
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+                {
+                    "name": "audio",
+                    "type": "AUDIO",
+                    "link": 5
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "filepath",
+                    "type": "STRING",
+                    "links": null,
+                    "shape": 3
+                }
+            ],
+            "properties": {
+                "Node name for S&R": "IndexTTS2SaveAudio"
+            },
+            "widgets_values": [
+                "IndexTTS2"
+            ]
+        },
+        {
+            "id": 7,
+            "type": "Note",
+            "pos": [
+                100,
+                280
+            ],
+            "size": [
+                360,
+                200
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "properties": {
+                "text": ""
+            },
+            "widgets_values": [
+                "IndexTTS-2 Example Workflow\n\nThis workflow demonstrates:\n1. Model loading with optimization options\n2. Basic voice cloning\n3. Emotion control via audio reference\n4. Emotion control via vector (8 emotions)\n5. Emotion control via text description\n\nNote: Update audio paths to your own files!"
+            ],
+            "bgcolor": "#432"
+        }
+    ],
+    "links": [
+        [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "INDEXTTS2_MODEL"
+        ],
+        [
+            2,
+            1,
+            0,
+            3,
+            0,
+            "INDEXTTS2_MODEL"
+        ],
+        [
+            3,
+            1,
+            0,
+            4,
+            0,
+            "INDEXTTS2_MODEL"
+        ],
+        [
+            4,
+            1,
+            0,
+            5,
+            0,
+            "INDEXTTS2_MODEL"
+        ],
+        [
+            5,
+            2,
+            0,
+            6,
+            0,
+            "AUDIO"
+        ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {},
+    "version": 0.4
+}
