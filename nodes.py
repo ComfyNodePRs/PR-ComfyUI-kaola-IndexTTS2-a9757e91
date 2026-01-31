@@ -4,11 +4,45 @@ Provides nodes for zero-shot text-to-speech synthesis with emotion control
 """
 
 import os
+import sys
+import tempfile
+import time
+
 import torch
 import torchaudio
 import numpy as np
 from pathlib import Path
 import folder_paths
+
+
+def get_device_info():
+    """
+    Automatically detect and return the best available device.
+    Returns: dict with device info and recommended settings
+    """
+    device_info = {
+        "device": "cpu",
+        "device_name": "CPU",
+        "supports_fp16": False,
+        "supports_cuda_kernel": False,
+    }
+    
+    # Check for CUDA (NVIDIA GPU)
+    if torch.cuda.is_available():
+        device_info["device"] = "cuda"
+        device_info["device_name"] = torch.cuda.get_device_name(0)
+        device_info["supports_fp16"] = True
+        device_info["supports_cuda_kernel"] = True
+        device_info["vram_gb"] = torch.cuda.get_device_properties(0).total_memory / (1024**3)
+    
+    # Check for MPS (Apple Silicon)
+    elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        device_info["device"] = "mps"
+        device_info["device_name"] = "Apple Silicon (MPS)"
+        device_info["supports_fp16"] = True
+        device_info["supports_cuda_kernel"] = False
+    
+    return device_info
 
 
 class IndexTTS2ModelLoader:
@@ -22,6 +56,7 @@ class IndexTTS2ModelLoader:
                     "default": "IndexTTS-2",
                     "multiline": False,
                 }),
+                "device": (["auto", "cuda", "mps", "cpu"], {"default": "auto"}),
                 "use_fp16": ("BOOLEAN", {"default": False}),
                 "use_cuda_kernel": ("BOOLEAN", {"default": False}),
                 "use_deepspeed": ("BOOLEAN", {"default": False}),
@@ -33,15 +68,35 @@ class IndexTTS2ModelLoader:
     FUNCTION = "load_model"
     CATEGORY = "audio/IndexTTS2"
     
-    def load_model(self, model_dir, use_fp16, use_cuda_kernel, use_deepspeed):
-        """Load the IndexTTS-2 model"""
+    def load_model(self, model_dir, device, use_fp16, use_cuda_kernel, use_deepspeed):
+        """Load the IndexTTS-2 model with automatic device detection"""
         try:
             from indextts.infer_v2 import IndexTTS2
         except ImportError:
             raise ImportError(
                 "IndexTTS-2 is not installed. Please install it from: "
-                "https://github.com/index-tts/index-tts"
+                "https://github.com/kana112233/index-tts"
             )
+        
+        # Auto-detect device if needed
+        if device == "auto":
+            device_info = get_device_info()
+            detected_device = device_info["device"]
+            device_name = device_info["device_name"]
+            
+            # Auto-enable optimizations based on device
+            if not use_fp16 and device_info["supports_fp16"]:
+                use_fp16 = True
+                print(f"Auto-enabled FP16 for {device_name}")
+            
+            if not use_cuda_kernel and device_info["supports_cuda_kernel"]:
+                use_cuda_kernel = True
+                print(f"Auto-enabled CUDA kernels for {device_name}")
+            
+            print(f"Auto-detected device: {device_name}")
+        else:
+            detected_device = device
+            print(f"Using manually selected device: {device}")
         
         # Resolve model path
         if not os.path.isabs(model_dir):
@@ -72,7 +127,7 @@ class IndexTTS2ModelLoader:
             )
         
         print(f"Loading IndexTTS-2 model from: {model_dir}")
-        print(f"FP16: {use_fp16}, CUDA Kernel: {use_cuda_kernel}, DeepSpeed: {use_deepspeed}")
+        print(f"Device: {detected_device}, FP16: {use_fp16}, CUDA Kernel: {use_cuda_kernel}, DeepSpeed: {use_deepspeed}")
         
         # Load model
         model = IndexTTS2(
