@@ -17,7 +17,7 @@ Repository = "https://github.com/kana112233/ComfyUI-kaola-IndexTTS2"
 Homepage = "https://github.com/kana112233/ComfyUI-kaola-IndexTTS2"
 
 [tool.comfy]
-PublisherId = "kana112233"
+PublisherId = "kaola"
 DisplayName = "IndexTTS-2 Nodes"
 Icon = ""
 
